@@ -1,0 +1,122 @@
+import QtQuick
+import QtQuick.Shapes
+import QtQuick.Effects
+
+Window {
+    id: win
+    title: "Lume"
+    property bool pinned: false
+    property real ratio: Math.min(1, (Screen.desktopAvailableHeight-28)/640, Screen.width/450)
+    width: Math.round(450*ratio); height: Math.round(640*ratio)
+    minimumWidth: width; maximumWidth: width
+    minimumHeight: height; maximumHeight: height
+    visible: true
+    color: "transparent"
+    flags: Qt.Window | Qt.FramelessWindowHint | (pinned ? Qt.WindowStaysOnTopHint : 0)
+    readonly property bool editing: !countdown.running && !countdown.paused
+    function toggle() { panel.forceActiveFocus(); countdown.toggle() }
+    Shortcut { sequence: "Space"; onActivated: win.toggle() }
+    Shortcut { sequence: "Ctrl+R"; onActivated: countdown.reset() }
+    Shortcut { sequence: "Ctrl+Q"; onActivated: win.close() }
+    Shortcut { sequence: "Ctrl+T"; onActivated: win.pinned = !win.pinned }
+    Rectangle {
+        id: panel
+        width: 450; height: 640; scale: win.ratio
+        transformOrigin: Item.TopLeft
+        radius: 30; focus: true
+        gradient: Gradient {
+            GradientStop { position: 0; color: "#161e35" }
+            GradientStop { position: 0.64; color: "#101427" }
+            GradientStop { position: 1; color: "#101120" }
+        }
+        Shape {
+            anchors.fill: parent
+            ShapePath {
+                strokeWidth: -1
+                fillGradient: RadialGradient {
+                    centerX: 67; centerY: 122; focalX: 67; focalY: 122; centerRadius: 295
+                    GradientStop { position: 0; color: "#3431dccc" }
+                    GradientStop { position: 1; color: "#0031dccc" }
+                }
+                PathRectangle { width: 450; height: 640; radius: 30 }
+            }
+            ShapePath {
+                strokeWidth: -1
+                fillGradient: RadialGradient {
+                    centerX: 380; centerY: 389; focalX: 380; focalY: 389; centerRadius: 280
+                    GradientStop { position: 0; color: "#3a8454ff" }
+                    GradientStop { position: 1; color: "#008454ff" }
+                }
+                PathRectangle { width: 450; height: 640; radius: 30 }
+            }
+        }
+        MouseArea {
+            anchors.fill: parent
+            onPressed: { panel.forceActiveFocus(); win.startSystemMove() }
+        }
+        Row {
+            x: 29; y: 24; spacing: 9
+            Image { width: 32; height: 32; source: "../assets/io.lume.Timer.png"; mipmap: true }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: "Lume"; color: "#f3fdff"
+                font { family: "Quicksand"; pixelSize: 23; weight: Font.Bold; letterSpacing: -0.8 }
+            }
+        }
+        Row {
+            anchors.right: parent.right; anchors.rightMargin: 23; y: 23; spacing: 8
+            GlassButton {
+                width: 34; height: 34; glyph: "pin"; selected: win.pinned
+                hint: win.pinned ? "Desafixar janela" : "Manter sempre visível"
+                onClicked: win.pinned = !win.pinned
+            }
+            GlassButton { width: 34; height: 34; glyph: "min"; hint: "Minimizar"; onClicked: win.showMinimized() }
+            GlassButton { width: 34; height: 34; glyph: "close"; hint: "Fechar"; onClicked: win.close() }
+        }
+        Dial {
+            id: dial
+            anchors.horizontalCenter: parent.horizontalCenter; y: 74
+            exposed: win.visible && win.visibility !== Window.Minimized
+        }
+        Row {
+            anchors.horizontalCenter: parent.horizontalCenter; y: 444; spacing: 7
+            Glyph { name: "bell"; ink: "#adc0dc"; width: 17; anchors.verticalCenter: parent.verticalCenter }
+            Text {
+                color: "#c0cbe2"; font { family: "Cantarell"; pixelSize: 14 }
+                text: countdown.finished ? "Tempo esgotado" : countdown.paused ? "Alerta em pausa" :
+                      countdown.running ? "Alerta às " + Qt.formatTime(new Date(Date.now()+countdown.milliseconds),"HH:mm:ss") :
+                      "Alerta sonoro ativado"
+            }
+        }
+        Row {
+            x: 29; y: 487; spacing: 7
+            Repeater {
+                model: [1,5,10,15,25,60]
+                GlassButton {
+                    required property int modelData
+                    width: 59.5; height: 40; size: 14
+                    text: modelData + " min"; objectName: text
+                    selected: countdown.duration === modelData*60
+                    enabled: win.editing
+                    onClicked: countdown.configure(modelData*60)
+                }
+            }
+        }
+        GlassButton {
+            x: 29; y: 551; width: 62; height: 62; glyph: "reset"
+            objectName: "reset"; hint: "Reiniciar"
+            onClicked: { panel.forceActiveFocus(); countdown.reset() }
+        }
+        GlassButton {
+            x: 105; y: 551; width: 316; height: 62
+            objectName: "toggle"; primary: true; size: 19
+            glyph: countdown.running ? "pause" : "play"
+            text: countdown.running ? "Pausar" : countdown.paused ? "Retomar" : countdown.finished ? "Repetir" : "Iniciar"
+            enabled: countdown.duration > 0 || win.activeFocusItem instanceof TextInput
+            onClicked: win.toggle()
+        }
+        Rectangle {
+            anchors.fill: parent; radius: 30; color: "transparent"; border.color: "#32dcf6ff"
+        }
+    }
+}
