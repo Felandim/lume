@@ -1,0 +1,35 @@
+# Lume
+
+Temporizador para o GNOME em C++17 e Qt Quick. Clique nos dígitos para escrever horas, minutos ou segundos. Também é possível usar as setas ou a roda do mouse. O botão circular restaura a duração inicial. Arraste o fundo para mover a janela.
+
+| Tecla | Ação |
+|---|---|
+| Espaço | Iniciar, pausar ou retomar |
+| Ctrl+R | Restaurar o tempo configurado |
+| Ctrl+T | Alternar janela sempre visível |
+| Ctrl+Q | Sair e cancelar a contagem |
+
+Minimizar mantém o alarme ativo. O relógio CLOCK_BOOTTIME inclui a suspensão do computador. O alarme vencido durante a suspensão é entregue ao voltar, sem acordar o computador. A fixação de janelas depende do gerenciador de janelas, especialmente em Wayland.
+
+## Compilar no Lux 2 x86-64
+
+Com G++, Python 3, curl e APT disponíveis, execute na raiz do projeto. A primeira linha prepara o SDK local quando as ferramentas ainda não estão instaladas. O ícone já está incluído. Sua regeneração opcional requer python3-cairo.
+
+```bash
+python3 bootstrap.py
+source env.sh
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j4
+ctest --test-dir build --output-on-failure
+bash install.sh
+~/.local/bin/lume
+```
+
+O instalador usa o SDK em .sdk e grava a aplicação em ~/.local/lib/lume. A interface usa Quicksand e Cantarell, o som usa pw-play com o tema freedesktop e a notificação usa o D-Bus da sessão.
+
+O teste opcional abaixo mede os quadros e dispara o alarme real. O segundo executa os testes gráficos em um compositor GNOME temporário.
+
+```bash
+LUME_LIVE_TEST=1 QT_QPA_PLATFORM=xcb build/check_timer interface
+dbus-run-session -- bash tests/wayland.sh
+```

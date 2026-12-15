@@ -9,7 +9,7 @@ AbstractButton {
     property bool selected: false
     property bool bare: false
     property int size: 15
-    property color ink: primary ? "#101531" : selected ? "#acfff2" : "#f3f3ff"
+    property color ink: primary ? "#111111" : selected ? "#ffffff" : "#eeeeee"
     hoverEnabled: true
     Accessible.name: hint || text
     ToolTip {
@@ -18,11 +18,11 @@ AbstractButton {
         text: b.hint
         padding: 9
         contentItem: Text {
-            text: b.hint; color: "#eefaff"
+            text: b.hint; color: "#efefef"
             font { family: "Cantarell"; pixelSize: 13 }
         }
         background: Rectangle {
-            radius: 11; color: "#fa212b43"; border.color: "#50b0cce8"
+            radius: 11; color: "#fa242424"; border.color: "#33ffffff"
         }
     }
     opacity: enabled ? 1 : 0.52
@@ -35,10 +35,10 @@ AbstractButton {
         antialiasing: true
         gradient: Gradient {
             orientation: b.primary ? Gradient.Horizontal : Gradient.Vertical
-            GradientStop { position: 0; color: b.primary ? "#82f4da" : b.selected ? "#4043f9dc" : b.bare ? "transparent" : "#20edeaff" }
-            GradientStop { position: 1; color: b.primary ? "#8bcaff" : b.selected ? "#2261c7fa" : b.bare ? "transparent" : "#0df1f3ff" }
+            GradientStop { position: 0; color: b.primary ? "#ffffff" : b.selected ? "#48ffffff" : b.bare ? "transparent" : "#1dffffff" }
+            GradientStop { position: 1; color: b.primary ? "#dedede" : b.selected ? "#30ffffff" : b.bare ? "transparent" : "#0affffff" }
         }
-        border.color: b.visualFocus ? "white" : b.primary ? "#91ffffff" : b.selected ? "#9185f7e4" : b.bare ? "transparent" : "#27e4efff"
+        border.color: b.visualFocus ? "white" : b.primary ? "#91ffffff" : b.selected ? "#acffffff" : b.bare ? "transparent" : "#25ffffff"
         Rectangle {
             anchors.fill: parent; radius: height/2
             color: "white"; opacity: b.hovered ? 0.11 : 0

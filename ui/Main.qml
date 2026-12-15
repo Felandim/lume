@@ -25,9 +25,9 @@ Window {
         transformOrigin: Item.TopLeft
         radius: 30; focus: true
         gradient: Gradient {
-            GradientStop { position: 0; color: "#161e35" }
-            GradientStop { position: 0.64; color: "#101427" }
-            GradientStop { position: 1; color: "#101120" }
+            GradientStop { position: 0; color: "#161616" }
+            GradientStop { position: 0.64; color: "#0c0c0c" }
+            GradientStop { position: 1; color: "#090909" }
         }
         Shape {
             anchors.fill: parent
@@ -35,8 +35,8 @@ Window {
                 strokeWidth: -1
                 fillGradient: RadialGradient {
                     centerX: 67; centerY: 122; focalX: 67; focalY: 122; centerRadius: 295
-                    GradientStop { position: 0; color: "#3431dccc" }
-                    GradientStop { position: 1; color: "#0031dccc" }
+                    GradientStop { position: 0; color: "#12ffffff" }
+                    GradientStop { position: 1; color: "#00ffffff" }
                 }
                 PathRectangle { width: 450; height: 640; radius: 30 }
             }
@@ -44,8 +44,8 @@ Window {
                 strokeWidth: -1
                 fillGradient: RadialGradient {
                     centerX: 380; centerY: 389; focalX: 380; focalY: 389; centerRadius: 280
-                    GradientStop { position: 0; color: "#3a8454ff" }
-                    GradientStop { position: 1; color: "#008454ff" }
+                    GradientStop { position: 0; color: "#0cffffff" }
+                    GradientStop { position: 1; color: "#00ffffff" }
                 }
                 PathRectangle { width: 450; height: 640; radius: 30 }
             }
@@ -59,7 +59,7 @@ Window {
             Image { width: 32; height: 32; source: "../assets/io.lume.Timer.png"; mipmap: true }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Lume"; color: "#f3fdff"
+                text: "Lume"; color: "#f8f8f8"
                 font { family: "Quicksand"; pixelSize: 23; weight: Font.Bold; letterSpacing: -0.8 }
             }
         }
@@ -80,9 +80,9 @@ Window {
         }
         Row {
             anchors.horizontalCenter: parent.horizontalCenter; y: 444; spacing: 7
-            Glyph { name: "bell"; ink: "#adc0dc"; width: 17; anchors.verticalCenter: parent.verticalCenter }
+            Glyph { name: "bell"; ink: "#c2c2c2"; width: 17; anchors.verticalCenter: parent.verticalCenter }
             Text {
-                color: "#c0cbe2"; font { family: "Cantarell"; pixelSize: 14 }
+                color: "#bdbdbd"; font { family: "Cantarell"; pixelSize: 14 }
                 text: countdown.finished ? "Tempo esgotado" : countdown.paused ? "Alerta em pausa" :
                       countdown.running ? "Alerta às " + Qt.formatTime(new Date(Date.now()+countdown.milliseconds),"HH:mm:ss") :
                       "Alerta sonoro ativado"
@@ -116,7 +116,7 @@ Window {
             onClicked: win.toggle()
         }
         Rectangle {
-            anchors.fill: parent; radius: 30; color: "transparent"; border.color: "#32dcf6ff"
+            anchors.fill: parent; radius: 30; color: "transparent"; border.color: "#36ffffff"
         }
     }
 }

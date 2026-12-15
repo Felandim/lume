@@ -18,13 +18,13 @@ Item {
     GlassButton {
         anchors.horizontalCenter: parent.horizontalCenter
         width: 48; height: 32; glyph: "up"; bare: true
-        ink: "#b5c5dd"; hint: "Aumentar " + cell.label
+        ink: "#bcbcbc"; hint: "Aumentar " + cell.label
         enabled: cell.editable; opacity: enabled ? 1 : 0; autoRepeat: true
         onClicked: { cell.commit(); cell.update(cell.value+1) }
     }
     Rectangle {
         y: 35; width: parent.width; height: 76; radius: 17
-        color: field.activeFocus ? "#225bf4db" : hover.hovered && cell.editable ? "#10ffffff" : "transparent"
+        color: field.activeFocus ? "#22ffffff" : hover.hovered && cell.editable ? "#10ffffff" : "transparent"
         Behavior on color { ColorAnimation { duration: 160 } }
         HoverHandler { id: hover }
         TextInput {
@@ -34,7 +34,7 @@ Item {
             horizontalAlignment: TextInput.AlignHCenter
             verticalAlignment: TextInput.AlignVCenter
             font { family: "Quicksand"; pixelSize: 57; weight: Font.Medium; letterSpacing: -2 }
-            color: "#f6fbff"; selectionColor: "#446e82"
+            color: "#fafafa"; selectionColor: "#575757"
             selectedTextColor: "white"
             maximumLength: 2
             validator: IntValidator { bottom: 0; top: cell.limit-1 }
@@ -68,7 +68,7 @@ Item {
     GlassButton {
         anchors.horizontalCenter: parent.horizontalCenter
         y: 116; width: 48; height: 32; rotation: 180; glyph: "up"; bare: true
-        ink: "#b5c5dd"; hint: "Diminuir " + cell.label
+        ink: "#bcbcbc"; hint: "Diminuir " + cell.label
         enabled: cell.editable; opacity: enabled ? 1 : 0; autoRepeat: true
         onClicked: { cell.commit(); cell.update(cell.value-1) }
     }
