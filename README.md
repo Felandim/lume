@@ -2,8 +2,14 @@
 
 Temporizador para o GNOME em C++17 e Qt Quick. Clique nos dígitos para escrever horas, minutos ou segundos. Também é possível usar as setas ou a roda do mouse. O botão circular restaura a duração inicial. Arraste o fundo para mover a janela.
 
+Ajuste os números e clique em **+ Salvar tempo atual**. Os tempos personalizados aparecem acima dos seis fixos. Use **+** para salvar outro, **×** para remover e as setas laterais para navegar. Os valores ficam em `~/.config/Lume/Timer.ini` por padrão.
+
+Clique no quadrado no topo ou dê dois cliques no fundo para maximizar e restaurar.
+
 | Tecla | Ação |
 |---|---|
+| F11 | Alternar tela cheia |
+| Esc | Sair da tela cheia ou restaurar a janela |
 | Espaço | Iniciar, pausar ou retomar |
 | Ctrl+R | Restaurar o tempo configurado |
 | Ctrl+T | Alternar janela sempre visível |

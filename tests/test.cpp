@@ -1,3 +1,4 @@
+#include "../src/presets.h"
 #include "../src/alert.h"
 #include "../src/countdown.h"
 #include <QtTest>
@@ -41,9 +42,28 @@ private slots:
         QCOMPARE(c.seconds(),3);
         QVERIFY(!c.running());
     }
+    void persistence() {
+        QTemporaryDir dir;
+        const auto file = dir.filePath("timer.ini");
+        {
+            Presets store(file);
+            QVERIFY(!store.add(0));
+            QVERIFY(!store.add(1500));
+            QVERIFY(store.add(42));
+            QVERIFY(!store.add(42));
+            QVERIFY(store.add(359999));
+        }
+        Presets loaded(file);
+        QCOMPARE(loaded.values(),QList<int>({359999,42}));
+        loaded.remove(42);
+        QCOMPARE(Presets(file).values(),QList<int>({359999}));
+    }
     void interface() {
         Countdown c;
+        QTemporaryDir dir;
+        Presets presets(dir.filePath("timer.ini"));
         QQmlApplicationEngine engine;
+        engine.rootContext()->setContextProperty("presets",&presets);
         engine.rootContext()->setContextProperty("countdown",&c);
         engine.load(QUrl::fromLocalFile(QDir::current().absoluteFilePath("ui/Main.qml")));
         QVERIFY(!engine.rootObjects().isEmpty());
@@ -74,7 +94,39 @@ private slots:
         click(230,580); QVERIFY(c.running());
         click(60,580); QVERIFY(!c.running());
         QCOMPARE(c.seconds(),3642);
-        click(326,40); QVERIFY(w->flags().testFlag(Qt::WindowStaysOnTopHint));
+        click(225,453);
+        QCOMPARE(presets.values(),QList<int>({3642}));
+        click(58,507);
+        QTest::qWait(120);
+        w->grabWindow().save("build/row.png");
+        click(226,453);
+        QCOMPARE(c.seconds(),3642);
+        w->grabWindow().save("build/saved.png");
+        click(284,453);
+        QTRY_VERIFY(presets.values().isEmpty());
+        for (int value : {12, 123, 1234, 12345}) QVERIFY(presets.add(value));
+        QTest::qWait(100);
+        click(374,453);
+        QTest::qWait(100);
+        click(183,453);
+        QCOMPARE(c.seconds(),123);
+        auto normal = w->size();
+        click(368,40);
+        QTRY_COMPARE(w->visibility(),QWindow::Maximized);
+        QTRY_VERIFY(w->width() > normal.width());
+        QTest::qWait(350);
+        w->grabWindow().scaledToWidth(850,Qt::SmoothTransformation).save("build/big.png");
+        QTest::keyClick(w,Qt::Key_F11);
+        QTRY_COMPARE(w->visibility(),QWindow::FullScreen);
+        QTest::qWait(350);
+        QTest::keyClick(w,Qt::Key_Escape);
+        QTRY_COMPARE(w->visibility(),QWindow::Maximized);
+        QTest::qWait(350);
+        QTest::keyClick(w,Qt::Key_Escape);
+        QTRY_COMPARE(w->visibility(),QWindow::Windowed);
+        QTRY_COMPARE(w->size(),normal);
+        QTest::qWait(240);
+        click(284,40); QVERIFY(w->flags().testFlag(Qt::WindowStaysOnTopHint));
         if (qEnvironmentVariableIsSet("LUME_LIVE_TEST")) {
             QTest::qWait(250);
             if (QGuiApplication::platformName()=="xcb") {

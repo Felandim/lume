@@ -4,13 +4,13 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 find_package(Qt6 6.5 REQUIRED COMPONENTS Quick DBus Test)
-add_executable(lume src/main.cpp src/countdown.h)
+add_executable(lume src/main.cpp src/countdown.h src/presets.h)
 target_link_libraries(lume PRIVATE Qt6::Quick Qt6::DBus)
 qt_add_resources(lume app PREFIX "/" FILES
-    ui/Main.qml ui/GlassButton.qml ui/Dial.qml ui/Unit.qml ui/Glyph.qml
+    ui/Main.qml ui/SavedTimes.qml ui/GlassButton.qml ui/Dial.qml ui/Unit.qml ui/Glyph.qml
     assets/io.lume.Timer.png)
 enable_testing()
-add_executable(check_timer tests/test.cpp src/countdown.h)
+add_executable(check_timer tests/test.cpp src/countdown.h src/presets.h)
 target_link_libraries(check_timer PRIVATE Qt6::Test Qt6::Quick Qt6::DBus)
 add_test(NAME countdown COMMAND check_timer)
 set_tests_properties(countdown PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")

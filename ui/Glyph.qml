@@ -23,6 +23,9 @@ Canvas {
             c.stroke()
         }
         switch(name) {
+        case "plus": path([4,12,20,12]); path([12,4,12,20]); break
+        case "maximize": path([4,4,20,4,20,20,4,20,4,4]); break
+        case "restore": path([4,8,16,8,16,20,4,20,4,8]); path([8,5,8,4,20,4,20,16,19,16]); break
         case "close": path([5,5,19,19]); path([5,19,19,5]); break
         case "min": path([5,12,19,12]); break
         case "up": path([5,15,12,8,19,15]); break
