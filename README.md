@@ -4,20 +4,30 @@
 
 A minimalist countdown timer for Linux, built with C++17 and Qt Quick. Pick a preset, save your own intervals, or go full screen to see the time from across the room.
 
+## Install on Linux
+
+**[Download for Lux, Ubuntu, Mint or Debian](https://github.com/Felandim/lume/releases/latest/download/lume.deb)** · [Flatpak](https://github.com/Felandim/lume/releases/latest/download/Lume-x86_64.flatpak) · [AppImage](https://github.com/Felandim/lume/releases/latest/download/Lume-x86_64.AppImage)
+
+For 64-bit Intel or AMD computers. Open the `.deb`, click **Install**, then find **Lume** in your applications menu. The interface is in Brazilian Portuguese.
+
+On Lux, Ubuntu, Mint or Debian, you can also install from the terminal.
+
+```bash
+curl -fLO https://github.com/Felandim/lume/releases/latest/download/lume.deb && sudo apt install ./lume.deb
+```
+
+<details>
+<summary>Opening a Flatpak or AppImage</summary>
+
+- **Flatpak** — open the file in your software center and install the Freedesktop runtime if prompted.
+- **AppImage** — allow execution in **Properties → Permissions**, then double-click. Without FUSE, run `./Lume-x86_64.AppImage --appimage-extract-and-run` from the download folder.
+
+</details>
+
 <p align="center">
   <img src="docs/window.png" width="36%" alt="Setting a 25-minute timer">
   <img src="docs/lume.gif" width="36%" alt="Five-second countdown in Lume">
 </p>
-
-## Installation
-
-For x86-64 Linux desktops, choose **one** package from [Releases](https://github.com/Felandim/lume/releases) when available. The green **Code** button downloads source files.
-
-- **Lux, Ubuntu, Mint or Debian** — open the `.deb` in your software installer, click **Install**, then find **Lume** in the applications menu.
-- **Flatpak desktops** — open the `.flatpak` in your software center. Allow it to install the Freedesktop runtime if prompted.
-- **Run without installing** — save the `.AppImage`, allow execution in **Properties → Permissions**, then double-click it. If FUSE is unavailable, run `./Lume-x86_64.AppImage --appimage-extract-and-run` from its folder.
-
-Select **5 min** and click **Iniciar** to start. Minimize to keep counting. Closing the window cancels the timer.
 
 ## Using Lume
 
@@ -35,7 +45,8 @@ Click a number to type a value, use the arrows, or scroll over the digits. Choos
 
 Minimizing keeps the countdown active. Lume uses Linux’s monotonic `CLOCK_BOOTTIME` clock, including time spent asleep. If the timer expires during sleep, the alert fires after resume. Always-on-top support depends on the window manager, particularly on Wayland.
 
-## Build from source
+<details>
+<summary>For developers · Build from source</summary>
 
 Tested on Lux 2 x86-64 with GNOME on X11 and Wayland. The interface is in Brazilian Portuguese.
 
@@ -51,6 +62,8 @@ ctest --test-dir build --output-on-failure
 ### Optional local SDK on Lux 2 x86-64
 
 On a fresh Lux setup with G++, APT, Python 3 and curl, run `python3 bootstrap.py` and `source env.sh` before configuring CMake. This extracts packages into `.sdk/` without a system-wide installation. After building with that SDK, run `bash install.sh` to install the launcher and runtime under `~/.local`.
+
+</details>
 
 ## License
 

@@ -4,20 +4,30 @@
 
 Um temporizador minimalista para Linux. Escolha um dos seis tempos fixos, salve seus próprios intervalos ou use a tela cheia para acompanhar a contagem de longe.
 
+## Instalar no Linux
+
+**[Baixar para Lux, Ubuntu, Mint ou Debian](https://github.com/Felandim/lume/releases/latest/download/lume.deb)** · [Flatpak](https://github.com/Felandim/lume/releases/latest/download/Lume-x86_64.flatpak) · [AppImage](https://github.com/Felandim/lume/releases/latest/download/Lume-x86_64.AppImage)
+
+Para computadores Intel ou AMD de 64 bits. Abra o arquivo `.deb`, clique em **Instalar** e procure **Lume** no menu.
+
+Se preferir o terminal, no Lux, Ubuntu, Mint ou Debian, use
+
+```bash
+curl -fLO https://github.com/Felandim/lume/releases/latest/download/lume.deb && sudo apt install ./lume.deb
+```
+
+<details>
+<summary>Como abrir o Flatpak ou o AppImage</summary>
+
+- **Flatpak** — abra o arquivo na loja de aplicativos e confirme a instalação do ambiente Freedesktop, se solicitado.
+- **AppImage** — em **Propriedades → Permissões**, permita a execução e dê dois cliques. Sem FUSE, execute `./Lume-x86_64.AppImage --appimage-extract-and-run` na pasta do arquivo.
+
+</details>
+
 <p align="center">
   <img src="docs/window.png" width="36%" alt="Ajuste do tempo no Lume">
   <img src="docs/lume.gif" width="36%" alt="Demonstração de cinco segundos">
 </p>
-
-## Como instalar
-
-Para PCs Linux de 64 bits com processador Intel ou AMD. Escolha **um** dos pacotes da [página de versões](https://github.com/Felandim/lume/releases) quando estiver disponível. O botão verde **Code** baixa o código-fonte.
-
-- **Lux, Ubuntu, Mint ou Debian** — abra o arquivo `.deb` com o instalador de aplicativos e clique em **Instalar**. Procure **Lume** no menu.
-- **Computador com Flatpak** — abra o arquivo `.flatpak` na loja de aplicativos. Confirme a instalação do ambiente Freedesktop se a loja solicitar.
-- **Para usar sem instalar** — salve o `.AppImage`, abra **Propriedades → Permissões**, permita a execução e dê dois cliques. Se aparecer um erro de FUSE, abra um terminal na pasta do arquivo e execute `./Lume-x86_64.AppImage --appimage-extract-and-run`.
-
-Na primeira abertura, escolha **5 min** e clique em **Iniciar**. Minimize a janela para continuar a contagem. Fechar a janela cancela o timer.
 
 ## Controles
 
@@ -40,7 +50,8 @@ Minimizar mantém o alarme ativo. O relógio CLOCK_BOOTTIME inclui a suspensão 
 
 ![Lume maximizado](docs/maximized.png)
 
-## Compilar no Linux
+<details>
+<summary>Para desenvolvedores · Compilar o código-fonte</summary>
 
 Testado no Lux 2 x86-64 com GNOME, X11 e Wayland. A interface está em português. Para compilar com o Qt instalado no sistema, use C++17, CMake 3.21+, Ninja e Qt 6.8+ com Quick, Controls, Shapes, Effects, DBus e Test.
 
@@ -73,6 +84,8 @@ O teste opcional abaixo mede os quadros e dispara o alarme real. O segundo execu
 LUME_LIVE_TEST=1 QT_QPA_PLATFORM=xcb build/check_timer interface
 dbus-run-session -- bash tests/wayland.sh
 ```
+
+</details>
 
 ## Licença
 
