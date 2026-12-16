@@ -15,3 +15,9 @@ bash packaging/package.sh
 ```
 
 The Qt 6.8.3 archives are extracted into build/tools/qt. The AppImage runtime comes from the continuous channel. If its checksum changes, review the upstream revision and update both the manifest and the package check before rebuilding. The Flatpak bundle uses org.freedesktop.Platform 25.08. Publishing to Flathub or GitHub Releases is a separate step.
+
+## Snap Store package
+
+Run `bash packaging/snap/build.sh` after building the AppImage. The script checks the input hashes, stages three X11 libraries from Ubuntu 22.04, validates the metadata and packs a strictly confined amd64 snap under `build/store/`. It requires the snap CLI, curl and dpkg-deb. The desktop libraries come from the gnome-42-2204 content provider on core22.
+
+The build script does not sign in, register a name, or publish a revision.

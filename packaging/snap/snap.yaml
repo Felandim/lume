@@ -1,0 +1,23 @@
+name: lume
+title: Lume
+version: '1.0.0'
+base: core22
+architectures: [amd64]
+grade: stable
+confinement: strict
+license: MIT
+summary: Minimalist countdown timer with custom presets and full screen
+description: |
+  Choose a preset or set hours, minutes and seconds. Save custom intervals,
+  pause and resume, or switch to full screen to follow the countdown from
+  across the room. Lume keeps time while minimized and notifies you when
+  the countdown ends. The interface is in Brazilian Portuguese.
+plugs:
+  gnome-42-2204:
+    interface: content
+    default-provider: gnome-42-2204
+    target: $SNAP/gnome-platform
+apps:
+  lume:
+    command: launch
+    plugs: [desktop, desktop-legacy, x11, wayland, opengl, gnome-42-2204]

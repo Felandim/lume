@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+platform="$SNAP/gnome-platform"
+lib="$platform/usr/lib/x86_64-linux-gnu"
+export LD_LIBRARY_PATH="$SNAP/usr/lib:$lib:$platform/lib/x86_64-linux-gnu:$lib/pulseaudio:${SNAP_LIBRARY_PATH:-/var/lib/snapd/lib/gl}"
+export XDG_DATA_DIRS="$SNAP/usr/share:$platform/usr/share:/usr/share"
+export XKB_CONFIG_ROOT="$platform/usr/share/X11/xkb"
+export XLOCALEDIR="$platform/usr/share/X11/locale"
+export FONTCONFIG_PATH="$SNAP/etc/fonts"
+export FONTCONFIG_FILE="$FONTCONFIG_PATH/fonts.conf"
+export LIBGL_DRIVERS_PATH="$lib/dri"
+export __EGL_VENDOR_LIBRARY_DIRS="$platform/usr/share/glvnd/egl_vendor.d"
+export QT_PLUGIN_PATH="$SNAP/usr/plugins"
+export QML_IMPORT_PATH="$SNAP/usr/qml"
+export QML2_IMPORT_PATH="$QML_IMPORT_PATH"
+if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
+    socket="${XDG_RUNTIME_DIR%/*}/$WAYLAND_DISPLAY"
+    if [ -S "$socket" ] && [ ! -e "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]; then
+        ln -s "$socket" "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" || true
+    fi
+fi
+exec "$SNAP/usr/bin/lume" "$@"
