@@ -1,6 +1,6 @@
 name: lume-timer
 title: Lume
-version: '1.0.0'
+version: '1.0.1'
 base: core22
 architectures: [amd64]
 grade: stable

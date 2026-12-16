@@ -9,7 +9,7 @@
 #include "alert.h"
 
 int main(int argc, char **argv) {
-    QGuiApplication::setDesktopFileName("io.lume.Timer");
+    QGuiApplication::setDesktopFileName(qEnvironmentVariable("LUME_DESKTOP_ID", "io.lume.Timer"));
     QGuiApplication app(argc, argv);
     app.setApplicationName("Lume");
     app.setWindowIcon(QIcon(":/assets/io.lume.Timer.png"));

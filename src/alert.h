@@ -10,7 +10,7 @@ inline QDBusPendingCall alert() {
     QDBusInterface service("org.freedesktop.Notifications", "/org/freedesktop/Notifications",
                            "org.freedesktop.Notifications");
     // Sandboxed desktops can delegate playback to the notification server.
-    QVariantMap hints{{"desktop-entry", "io.lume.Timer"}, {"sound-name", "alarm-clock-elapsed"}};
+    QVariantMap hints{{"desktop-entry", QGuiApplication::desktopFileName()}, {"sound-name", "alarm-clock-elapsed"}};
     const QString sound = "/usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga";
     if (QFileInfo::exists(sound)) {
         QProcess player;
@@ -29,7 +29,7 @@ inline QDBusPendingCall alert() {
             hints.insert("suppress-sound", true);
         }
     }
-    auto result = service.asyncCall("Notify", "Lume", uint(0), "io.lume.Timer",
+    auto result = service.asyncCall("Notify", "Lume", uint(0), QGuiApplication::desktopFileName(),
                                     "Tempo esgotado", "Seu temporizador terminou.",
                                     QStringList{}, hints, 8000);
     auto *watch = new QDBusPendingCallWatcher(result, qApp);

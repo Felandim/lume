@@ -19,4 +19,5 @@ if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
         ln -s "$socket" "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" || true
     fi
 fi
+export LUME_DESKTOP_ID=lume-timer_lume-timer
 exec "$SNAP/usr/bin/lume" "$@"

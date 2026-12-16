@@ -1,21 +1,32 @@
-import cairo,math
-s=cairo.ImageSurface(cairo.FORMAT_ARGB32,512,512)
-c=cairo.Context(s)
-c.translate(256,256)
-def gradient(colors):
-    g=cairo.LinearGradient(-150,-170,155,170)
-    for i,rgb in enumerate(colors):
-        g.add_color_stop_rgb(i/(len(colors)-1),*[v/255 for v in rgb])
-    c.set_source(g)
-for i,(x,y) in enumerate([(128,-128),(128,128),(-128,128),(-128,-128)]):
-    c.arc(x,y,111,(i-1)*math.pi/2,i*math.pi/2)
-c.close_path()
-gradient([(63,)*3,(16,)*3,(32,)*3])
-c.fill_preserve()
-c.set_source_rgba(1,1,1,.23);c.set_line_width(6);c.stroke()
-gradient([(255,)*3,(228,)*3,(158,)*3])
-c.set_line_width(43);c.set_line_cap(cairo.LINE_CAP_ROUND)
-c.arc(0,0,152,-math.pi/2,math.pi*1.29);c.stroke()
-c.move_to(0,-66);c.line_to(0,0);c.line_to(61,35);c.set_line_width(38);c.stroke()
-c.set_source_rgb(1,1,1);c.arc(0,-152,27,0,math.tau);c.fill()
-s.write_to_png("assets/io.lume.Timer.png")
+"""Render the Lume launcher icon from simple geometric primitives."""
+from math import pi
+from pathlib import Path
+
+import cairo
+
+surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 512, 512)
+ctx = cairo.Context(surface)
+ctx.translate(256, 256)
+
+# Graphite tile with a fine edge for contrast against dark docks.
+for i, (x, y) in enumerate(((119, -119), (119, 119), (-119, 119), (-119, -119))):
+    ctx.arc(x, y, 119, (i - 1) * pi / 2, i * pi / 2)
+ctx.close_path()
+ctx.set_source_rgb(0.17, 0.17, 0.17)
+ctx.fill_preserve()
+ctx.set_source_rgb(0.30, 0.30, 0.30)
+ctx.set_line_width(4)
+ctx.stroke()
+
+# Keep the gap and hands distinct even at 24 px.
+ctx.set_source_rgb(1, 1, 1)
+ctx.set_line_width(30)
+ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+ctx.arc(0, 0, 151, -pi / 2, 5 * pi / 4)
+ctx.stroke()
+ctx.move_to(0, -78)
+ctx.line_to(0, 0)
+ctx.line_to(62, 36)
+ctx.stroke()
+surface.write_to_png(str(Path(__file__).with_name("io.lume.Timer.png")))
