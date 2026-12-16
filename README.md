@@ -9,6 +9,16 @@ A minimalist countdown timer for Linux, built with C++17 and Qt Quick. Pick a pr
   <img src="docs/lume.gif" width="36%" alt="Five-second countdown in Lume">
 </p>
 
+## Installation
+
+For x86-64 Linux desktops, choose **one** package from [Releases](https://github.com/Felandim/lume/releases) when available. The green **Code** button downloads source files.
+
+- **Lux, Ubuntu, Mint or Debian** — open the `.deb` in your software installer, click **Install**, then find **Lume** in the applications menu.
+- **Flatpak desktops** — open the `.flatpak` in your software center. Allow it to install the Freedesktop runtime if prompted.
+- **Run without installing** — save the `.AppImage`, allow execution in **Properties → Permissions**, then double-click it. If FUSE is unavailable, run `./Lume-x86_64.AppImage --appimage-extract-and-run` from its folder.
+
+Select **5 min** and click **Iniciar** to start. Minimize to keep counting. Closing the window cancels the timer.
+
 ## Using Lume
 
 Click a number to type a value, use the arrows, or scroll over the digits. Choose **+ Salvar tempo atual** to save an interval alongside the six built-in presets. Custom times are stored in `~/.config/Lume/Timer.ini` by default.
@@ -29,7 +39,7 @@ Minimizing keeps the countdown active. Lume uses Linux’s monotonic `CLOCK_BOOT
 
 Tested on Lux 2 x86-64 with GNOME on X11 and Wayland. The interface is in Brazilian Portuguese.
 
-Use a C++17 compiler, CMake 3.21+, Ninja and Qt 6.8+ with Quick, Controls, Shapes, Effects, DBus and Test. Install the Qt platform plugin for your session. For sound, Lume uses `pw-play` and the freedesktop sound theme. Desktop notifications require a session D-Bus notification service. The interface uses Quicksand and Cantarell.
+Use a C++17 compiler, CMake 3.21+, Ninja and Qt 6.8+ with Quick, Controls, Shapes, Effects, DBus and Test. Install the Qt platform plugin for your session. Lume uses the freedesktop sound theme with `pw-play` or `paplay`, falling back to the notification service. Desktop notifications require a session D-Bus notification service. The interface uses Quicksand and Cantarell.
 
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release

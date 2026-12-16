@@ -4,6 +4,8 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickWindow>
+#include <QFontDatabase>
+#include <QDir>
 #include "alert.h"
 
 int main(int argc, char **argv) {
@@ -11,6 +13,9 @@ int main(int argc, char **argv) {
     QGuiApplication app(argc, argv);
     app.setApplicationName("Lume");
     app.setWindowIcon(QIcon(":/assets/io.lume.Timer.png"));
+    const QDir fonts(app.applicationDirPath() + "/../share/lume/fonts");
+    for (const QString &font : fonts.entryList({"*.ttf", "*.otf"}, QDir::Files))
+        QFontDatabase::addApplicationFont(fonts.absoluteFilePath(font));
     Countdown clock;
     QObject::connect(&clock, &Countdown::elapsed, &app, alert);
     Presets presets;

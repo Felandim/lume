@@ -9,6 +9,16 @@ Um temporizador minimalista para Linux. Escolha um dos seis tempos fixos, salve 
   <img src="docs/lume.gif" width="36%" alt="Demonstração de cinco segundos">
 </p>
 
+## Como instalar
+
+Para PCs Linux de 64 bits com processador Intel ou AMD. Escolha **um** dos pacotes da [página de versões](https://github.com/Felandim/lume/releases) quando estiver disponível. O botão verde **Code** baixa o código-fonte.
+
+- **Lux, Ubuntu, Mint ou Debian** — abra o arquivo `.deb` com o instalador de aplicativos e clique em **Instalar**. Procure **Lume** no menu.
+- **Computador com Flatpak** — abra o arquivo `.flatpak` na loja de aplicativos. Confirme a instalação do ambiente Freedesktop se a loja solicitar.
+- **Para usar sem instalar** — salve o `.AppImage`, abra **Propriedades → Permissões**, permita a execução e dê dois cliques. Se aparecer um erro de FUSE, abra um terminal na pasta do arquivo e execute `./Lume-x86_64.AppImage --appimage-extract-and-run`.
+
+Na primeira abertura, escolha **5 min** e clique em **Iniciar**. Minimize a janela para continuar a contagem. Fechar a janela cancela o timer.
+
 ## Controles
 
 Clique nos dígitos para escrever horas, minutos ou segundos. Também é possível usar as setas ou a roda do mouse. O botão circular restaura a duração inicial. Arraste o fundo para mover a janela.
@@ -55,7 +65,7 @@ bash install.sh
 ~/.local/bin/lume
 ```
 
-O instalador usa o SDK em .sdk e grava a aplicação em ~/.local/lib/lume. A interface usa Quicksand e Cantarell, o som usa pw-play com o tema freedesktop e a notificação usa o D-Bus da sessão.
+O instalador usa o SDK em .sdk e grava a aplicação em ~/.local/lib/lume. A interface usa Quicksand e Cantarell, o som usa pw-play, paplay ou o serviço de notificações e a notificação usa o D-Bus da sessão.
 
 O teste opcional abaixo mede os quadros e dispara o alarme real. O segundo executa os testes gráficos em um compositor GNOME temporário.
 

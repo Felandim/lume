@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+root=$(dirname "$(readlink -f "$0")")/usr
+export LD_LIBRARY_PATH="$root/lib"
+export QT_PLUGIN_PATH="$root/plugins"
+export QML_IMPORT_PATH="$root/qml"
+export QML2_IMPORT_PATH="$root/qml"
+exec "$root/bin/lume" "$@"
