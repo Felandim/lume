@@ -1,4 +1,4 @@
-name: lume
+name: lume-timer
 title: Lume
 version: '1.0.0'
 base: core22
@@ -18,6 +18,6 @@ plugs:
     default-provider: gnome-42-2204
     target: $SNAP/gnome-platform
 apps:
-  lume:
+  lume-timer:
     command: launch
     plugs: [desktop, desktop-legacy, x11, wayland, opengl, gnome-42-2204]

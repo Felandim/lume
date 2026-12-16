@@ -6,6 +6,16 @@ A minimalist countdown timer for Linux, built with C++17 and Qt Quick. Pick a pr
 
 ## Install on Linux
 
+On an x86-64 Linux desktop with Snap, install with one command.
+
+```bash
+sudo snap install lume-timer
+```
+
+Open **Lume** from the applications menu or run `lume-timer` in a terminal. [View on the Snap Store](https://snapcraft.io/lume-timer)
+
+### Other installation options
+
 **[Download for Lux, Ubuntu, Mint or Debian](https://github.com/Felandim/lume/releases/latest/download/lume.deb)** · [Flatpak](https://github.com/Felandim/lume/releases/latest/download/Lume-x86_64.flatpak) · [AppImage](https://github.com/Felandim/lume/releases/latest/download/Lume-x86_64.AppImage)
 
 For 64-bit Intel or AMD computers. Open the `.deb`, click **Install**, then find **Lume** in your applications menu. The interface is in Brazilian Portuguese.

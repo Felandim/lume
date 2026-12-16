@@ -26,7 +26,9 @@ cp "$src/snap.yaml" "$stage/meta/"
 cp "$src/fonts.conf" "$stage/etc/fonts/"
 install -m755 "$src/launch" "$stage/launch"
 cp assets/io.lume.Timer.png "$stage/meta/gui/icon.png"
-sed 's@^Icon=.*@Icon=${SNAP}/meta/gui/icon.png@' assets/io.lume.Timer.desktop > "$stage/meta/gui/lume.desktop"
+name=$(awk '/^name:/ { print $2 }' "$stage/meta/snap.yaml")
+sed -e 's@^Icon=.*@Icon=${SNAP}/meta/gui/icon.png@' -e "s/^Exec=.*/Exec=$name/" \
+    assets/io.lume.Timer.desktop > "$stage/meta/gui/$name.desktop"
 cp -L "$jammy/lib/x86_64-linux-gnu"/lib{xkbcommon-x11.so.0,xcb-shape.so.0,xcb-xkb.so.1} "$stage/usr/lib/"
 for pkg in libxkbcommon-x11-0 libxcb-shape0 libxcb-xkb1; do
     cp -L "$jammy/share/doc/$pkg/copyright" "$stage/usr/share/doc/lume/$pkg-copyright"

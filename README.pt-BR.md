@@ -6,6 +6,16 @@ Um temporizador minimalista para Linux. Escolha um dos seis tempos fixos, salve 
 
 ## Instalar no Linux
 
+Em um computador Linux x86-64 com Snap, instale com um comando.
+
+```bash
+sudo snap install lume-timer
+```
+
+Abra **Lume** no menu ou digite `lume-timer` no terminal. [Ver na Snap Store](https://snapcraft.io/lume-timer)
+
+### Outras formas de instalar
+
 **[Baixar para Lux, Ubuntu, Mint ou Debian](https://github.com/Felandim/lume/releases/latest/download/lume.deb)** · [Flatpak](https://github.com/Felandim/lume/releases/latest/download/Lume-x86_64.flatpak) · [AppImage](https://github.com/Felandim/lume/releases/latest/download/Lume-x86_64.AppImage)
 
 Para computadores Intel ou AMD de 64 bits. Abra o arquivo `.deb`, clique em **Instalar** e procure **Lume** no menu.
