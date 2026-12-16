@@ -33,5 +33,14 @@ cp -L "$jammy/lib/x86_64-linux-gnu"/lib{xkbcommon-x11.so.0,xcb-shape.so.0,xcb-xk
 for pkg in libxkbcommon-x11-0 libxcb-shape0 libxcb-xkb1; do
     cp -L "$jammy/share/doc/$pkg/copyright" "$stage/usr/share/doc/lume/$pkg-copyright"
 done
+# AppImage extraction creates private directories. Snap mounts them as root.
+find "$stage" -type d -exec chmod 755 {} +
+find "$stage" -type f -exec chmod a+r,go-w {} +
+if [[ -n "$(find "$stage" -type d ! -perm -005 -print -quit)" ]] ||
+   [[ -n "$(find "$stage" -type f ! -perm -004 -print -quit)" ]] ||
+   [[ ! -x "$stage/usr/bin/lume" ]]; then
+    echo "Inaccessible files in the Snap payload" >&2
+    exit 1
+fi
 snap pack --check-skeleton "$stage"
 snap pack "$stage" "$store"
